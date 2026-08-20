@@ -1,0 +1,337 @@
+/* CSS Stylesheet - Hipermetropia Website */
+
+/* General Reset & Variables */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --bg-light: #f8f9fa;
+    --text-color: #333333;
+    --white: #ffffff;
+    --transition-speed: 0.3s;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-light);
+}
+
+/* Header & Hamburger Layout */
+.header {
+    background-color: var(--primary-color);
+    color: var(--white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Hamburger Button */
+.hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1100;
+}
+
+.hamburger .bar {
+    width: 100%;
+    height: 3px;
+    background-color: var(--white);
+    border-radius: 2px;
+    transition: all var(--transition-speed) ease-in-out;
+}
+
+/* Hamburger Animation when Active */
+.hamburger.active .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+.hamburger.active .bar:nth-child(2) {
+    opacity: 0;
+}
+.hamburger.active .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Off-canvas Navigation Menu */
+.nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background-color: var(--primary-color);
+    box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+    transition: right var(--transition-speed) ease-in-out;
+    padding-top: 5rem;
+}
+
+.nav-menu.active {
+    right: 0;
+}
+
+.nav-menu ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-menu li {
+    margin: 1rem 0;
+}
+
+.nav-menu a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 1.2rem;
+    padding: 0.5rem 2rem;
+    display: block;
+    transition: background var(--transition-speed);
+}
+
+.nav-menu a:hover {
+    background-color: var(--secondary-color);
+}
+
+/* Main Container Layout */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 3rem 1rem;
+    background: linear-gradient(135deg, #2c3e50, #3498db);
+    color: var(--white);
+    border-radius: 8px;
+    margin-bottom: 2.5rem;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.8rem;
+}
+
+/* Content Sections (Text + Image Split) */
+.content-section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.content-section.reverse {
+    flex-direction: row-reverse;
+}
+
+.text-content {
+    flex: 1 1 450px;
+}
+
+.text-content h2 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    border-bottom: 3px solid var(--secondary-color);
+    display: inline-block;
+    padding-bottom: 0.3rem;
+}
+
+.text-content p {
+    margin-bottom: 1rem;
+    text-align: justify;
+}
+
+.text-content ul, .text-content ol {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.image-content {
+    flex: 1 1 350px;
+    display: flex;
+    justify-content: center;
+}
+
+.svg-img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Flashcards Section - 3x3 Grid */
+.flashcard-section {
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.flashcard-section h2 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.section-desc {
+    margin-bottom: 1.5rem;
+    color: #666;
+}
+
+.flashcard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+/* Responsive adjustment for 3x3 Grid */
+@media (max-width: 900px) {
+    .flashcard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .flashcard-grid {
+        grid-template-columns: 1fr;
+    }
+    .content-section {
+        flex-direction: column;
+    }
+    .content-section.reverse {
+        flex-direction: column;
+    }
+}
+
+/* Flip Card Animation */
+.card {
+    background-color: transparent;
+    height: 180px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.card-front {
+    background-color: var(--secondary-color);
+    color: var(--white);
+}
+
+.card-back {
+    background-color: var(--primary-color);
+    color: var(--white);
+    transform: rotateY(180deg);
+}
+
+/* Sources Section */
+.sources-section {
+    background-color: var(--white);
+    padding: 2rem;
+    border-radius: 8px;
+    margin-bottom: 3rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.sources-section h2 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.sources-section ul {
+    list-style-type: square;
+    margin-left: 1.5rem;
+}
+
+.sources-section li {
+    margin-bottom: 0.5rem;
+}
+
+/* Editable Footer */
+.editable-footer {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 2rem 1rem;
+    text-align: center;
+    border-top: 4px solid var(--secondary-color);
+}
+
+.footer-content h3, .footer-content p, .footer-content span {
+    outline: none;
+    transition: background 0.2s;
+}
+
+.footer-content [contenteditable="true"]:hover, 
+.footer-content [contenteditable="true"]:focus {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    padding: 2px 4px;
+}
+
+.footer-links {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+.edit-badge {
+    display: block;
+    margin-top: 1.5rem;
+    color: #bdc3c7;
+    font-style: italic;
+    font-size: 0.8rem;
+}
